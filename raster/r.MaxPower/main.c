@@ -950,7 +950,9 @@ int main(int argc, char *argv[])
       arr_EcNo[ arr_ix] = ( arr_power[ 0][ arr_ix] - arr_sumpower[ arr_ix]);
 
       // to the output raster map
-      if ( out_raster) f_out = (CELL) out_raster [ arr_ix];
+       /* Preserve continuous RSS/coverage/throughput precision as FCELL;
+          only rss-maxix intentionally carries integer sector indices. */
+       if ( out_raster) f_out = out_raster [ arr_ix];
       else             f_out = (CELL) out_raster_int [ arr_ix];
       // change value DB_MIN_VAL or lower to 'null' (undefined, transparent)
       if ( f_out <= DB_MIN_VAL) Rast_set_f_null_value( &f_out, 1);
